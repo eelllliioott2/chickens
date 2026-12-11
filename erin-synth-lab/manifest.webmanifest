@@ -1,0 +1,10 @@
+{
+  "name": "Erin's Synth Lab",
+  "short_name": "Synth Lab",
+  "start_url": "index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1d1540",
+  "theme_color": "#1d1540",
+  "icons": []
+}

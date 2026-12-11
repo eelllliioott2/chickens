@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Erin's Synth Lab — an FM-1 + SLOOP learning companion.
+       100% offline: no CDN, no fonts, no build step. Open this file in a browser,
+       or copy the whole folder into a Capacitor project's www/ to make an APK. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1540">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Erin's Synth Lab</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9a6e3'/%3E%3Crect x='8' y='36' width='48' height='20' rx='6' fill='%23a466da'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%23201528'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23201528'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <button id="homeBtn" class="brand" aria-label="Back to the map">
+      <span class="brand-icon">🎛️</span><span class="brand-txt">Erin's Synth Lab</span>
+    </button>
+
+    <div class="mode-toggle" role="group" aria-label="How are you playing?">
+      <button data-mode="companion" class="on" aria-pressed="true"><span>📱</span> Companion</button>
+      <button data-mode="midi" aria-pressed="false"><span>🔌</span> USB-MIDI</button>
+    </div>
+    <span id="midiPill" class="pill pill-companion">📱 No cable needed</span>
+
+    <div class="spacer"></div>
+    <span id="streakMini" class="mini-stat" title="Days in a row">🔥 0</span>
+    <span id="starsMini" class="mini-stat" title="Stars">⭐ 0</span>
+    <button id="sandboxBtn" class="topbtn"><span>🧭</span> Cheat Sheet</button>
+    <button id="parentBtn" class="topbtn gear" aria-label="Grown-ups: hold for 2 seconds">
+      <svg class="gate-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/></svg>
+      <span>⚙️</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= MAP (home) ================= -->
+    <section id="viewMap" class="view on">
+      <div class="map-levels" id="mapLevels"></div>
+      <aside class="map-side" id="mapSide"></aside>
+    </section>
+
+    <!-- ================= STUDIO (lesson + cheat sheet share the FM-1) ================= -->
+    <section id="viewStudio" class="view">
+      <div class="stage">
+        <div id="fm1" class="fm1-wrap"></div>
+        <div id="fxToast" class="fx-toast" aria-live="polite"></div>
+      </div>
+      <aside class="panel" id="sidePanel"></aside>
+    </section>
+  </main>
+
+  <!-- ================= OVERLAYS ================= -->
+  <div id="celebrate" class="overlay" hidden></div>
+  <div id="parentModal" class="overlay" hidden></div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <!-- Classic scripts (not modules) so file:// works everywhere. Order matters. -->
+  <script src="js/audio.js"></script>
+  <script src="js/fm1.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/midi.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
